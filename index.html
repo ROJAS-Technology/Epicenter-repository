@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE EPICENTER — Investigación y Desarrollo en Ingeniería e IA</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 40px 25px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.08);
+        }
+        .hero-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e3a8a;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+        .hero h1 {
+            font-size: 2.3rem;
+            color: #0f172a;
+            margin-bottom: 14px;
+            font-weight: 900;
+        }
+        .hero p {
+            max-width: 820px;
+            margin: 0 auto;
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        .btn-azul {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: background-color 0.2s, transform 0.1s;
+            margin: 5px;
+        }
+        .btn-azul:hover { background: #1d4ed8; }
+        .btn-azul:active { background: #1e3a8a; transform: scale(0.98); }
+
+        .btn-secundario {
+            display: inline-block;
+            background: #fff;
+            color: #1e3a8a;
+            border: 2px solid #2563eb;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            margin: 5px;
+        }
+        .btn-secundario:hover { background: #eff6ff; }
+
+        .pilares-titulo {
+            text-align: center;
+            font-size: 1.35rem;
+            color: #0f172a;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+        .pilar-card {
+            background: #fff;
+            border: 1px solid var(--borde);
+            border-top: 4px solid #1e3a8a;
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+        }
+        .pilar-card h3 {
+            font-size: 1.05rem;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        .pilar-card p {
+            font-size: 0.92rem;
+            color: #0f172a;
+            font-weight: 600;
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+        .pilar-tags {
+            font-size: 0.80rem;
+            font-weight: 800;
+            color: #0f766e;
+            background:  #f0fdfa;
+            padding: 7px 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>THE EPICENTER</span>
+            <span>THE EPICENTER</span>
+            <span>THE EPICENTER</span>
+            <span>THE EPICENTER</span>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="activo">PORTADA</a>
+        <a href="repositorio.html">REPOSITORIO EPISST</a>
+        <a href="investigacion.html">INVESTIGACIÓN</a>
+        <a href="contacto.html">CONTACTO</a>
+    </nav>
+
+    <div class="container">
+        
+        <div class="hero">
+            <span class="hero-tag">Organización Privada de Investigación Científica y Tecnológica</span>
+            <h1>THE EPICENTER</h1>
+            <p>
+                Centro privado de investigación, simulación matemática y desarrollo de software especializado en todos los campos de la ingeniería e inteligencia artificial: desde procesos nucleares y fragmentación de rocas hasta modelos clínicos, ambientales y gestión de riesgos.
+            </p>
+            <div>
+
+            </div>
+        </div>
+
+        <h2 class="pilares-titulo">Líneas de Investigación y Desarrollo Tecnológico</h2>
+
+        <div class="pilares-grid">
+            <div class="pilar-card">
+                <h3>⚛️ Física Nuclear y Materiales Avanzados</h3>
+                <p>Modelado, simulación y desarrollo de maquinaria de alta precisión para separación de isótopos mediante centrifugación magnética, fluidodinámica supersónica y compuestos estructurales.</p>
+                <div class="pilar-tags">Centrifugadoras Magnéticas · Isótopos · Acero Maraging</div>
+            </div>
+
+            <div class="pilar-card">
+                <h3>⛏️ Rock Fragmentation Engineering</h3>
+                <p>Suite propia de simulación matemática, estadística y neuronal para diseño de mallas de perforación, control de vibraciones, fragmentación y conminución mina-planta.</p>
+                <div class="pilar-tags">CUT · Model_Sismic · CONMINUCION · MVA · REDNET</div>
+            </div>
+
+            <div class="pilar-card">
+                <h3>🧠 Inteligencia Artificial Aplicada (MÁXIMO)</h3>
+                <p>Desarrollo de sistemas multimodales, visión artificial médica y odontológica, asistentes interactivos con avatares y auditoría automatizada de procesos complejos.</p>
+                <div class="pilar-tags">MÁXIMO Clínico · MÁXIMO Dental · MÁXIMO IA</div>
+            </div>
+
+            <div class="pilar-card">
+                <h3>🛡️ Ingeniería Ambiental y SST (EPISST)</h3>
+                <p>Evaluación cuantitativa de impacto ambiental, modelamiento de riesgos ocupacionales y repositorio técnico de planes de seguridad y gestión ambiental.</p>
+                <div class="pilar-tags">Battelle-Columbus · Matrices IPERC · Planes SST/AMB</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
