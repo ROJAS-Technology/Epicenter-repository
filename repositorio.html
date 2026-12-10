@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE EPICENTER - Repositorio EPISST</title>
+    <!-- Tu logo intacto -->
+    <link rel="icon" type="image/png" href="maximo4.png">
+    <link rel="stylesheet" href="estilos.css">
+    
+    <!-- LIBRERÍA PARA BLOQUEAR DESCARGA EN CELULAR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+    <style>
+        * { user-select: none; -webkit-user-select: none; }
+        input { user-select: text; -webkit-user-select: text; }
+        #vista-visor {
+            display: none; position: fixed; inset: 0; z-index: 1000;
+            flex-direction: column; height: 100vh; background: #0f172a;
+        }
+        .barra-superior {
+            background: var(--teal-oscuro); padding: 10px 20px; display: flex;
+            justify-content: space-between; align-items: center; color: #ffffff;
+            flex-wrap: wrap; gap: 8px;
+        }
+        .btn-volver {
+            background: #dc2626; color: white; border: none; padding: 7px 14px;
+            border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 13px;
+        }
+        .btn-indice {
+            background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600;
+        }
+        .cuerpo-visor { display: flex; flex: 1; height: calc(100vh - 50px); overflow: hidden; position: relative; }
+        
+        /* PANEL DE ÍNDICE */
+        .panel-indice {
+            width: 280px; background: #ffffff; border-right: 2px solid var(--borde);
+            padding: 15px; overflow-y: auto; flex-shrink: 0;
+        }
+        .panel-indice.oculto { display: none; }
+        .panel-indice h3 { margin: 0 0 12px 0; font-size: 14px; color: var(--teal-oscuro); border-bottom: 1px solid var(--borde); padding-bottom: 8px; }
+        .lista-indice { list-style: none; padding: 0; margin: 0; }
+        .lista-indice li {
+            padding: 10px 11px; margin-bottom: 7px; background: #f0fdfa;
+            border: 1px solid var(--borde); border-radius: 5px; cursor: pointer;
+            font-size: 12.5px; color: var(--texto); display: flex; justify-content: space-between; align-items: center;
+        }
+        .lista-indice li:hover { background: var(--teal-medio); color: #ffffff; }
+        .num-pag { background: var(--teal-claro); color: var(--teal-oscuro); padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+
+        /* VISOR */
+        .contenedor-visor { position: relative; flex: 1; height: 100%; display: flex; justify-content: center; align-items: center; background: #1e293b; overflow: hidden; }
+        #visor-pdf { width: 100%; height: 100%; border: none; z-index: 5; display: block; background: #fff; }
+        .escudo-bloqueo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; background: transparent; pointer-events: none; }
+        .marca-agua { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; color: rgba(255, 255, 255, 0.1); pointer-events: none; z-index: 20; white-space: nowrap; text-align: center; }
+
+        @media print { body { display: none !important; } }
+
+        /* ================= SOLO CELULAR ================= */
+        @media (max-width: 768px) {
+            .cuerpo-visor { flex-direction: column; }
+            .panel-indice {
+                position: absolute; top: 0; left: 0; bottom: 0; z-index: 50; width: 260px;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.5); display: block;
+                transform: translateX(-100%); transition: transform 0.3s ease;
+            }
+            .panel-indice:not(.oculto) { transform: translateX(0); }
+            .contenedor-visor { width: 100%; height: 100%; }
+            #visor-pdf { width: 100%; height: 100%; }
+            .barra-superior { justify-content: center; padding: 8px 10px; }
+            #titulo-libro-actual { max-width: 100%; text-align: center; margin-top: 5px; font-size: 12px; }
+            .marca-agua { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>THE EPICENTER</span><span>THE EPICENTER</span><span>THE EPICENTER</span><span>THE EPICENTER</span>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">PORTADA</a>
+        <a href="repositorio.html" class="activo">REPOSITORIO EPISST</a>
+        <a href="investigacion.html">INVESTIGACIÓN</a>
+        <a href="contacto.html">CONTACTO</a>
+    </nav>
+
+    <div class="container" id="vista-catalogo">
+        <div class="caja-blanca controles">
+            <div>
+                <h2>Biblioteca Técnica (Proyección Social 2026-2)</h2>
+                <p style="font-size: 0.85rem; color: #334155;">Prevención y Control de Riesgos Laborales y Ambientales (SEC-1) • Ing. Edito Luis Rojas Linares</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <select id="cat" onchange="filtrar()">
+                    <option value="TODOS">Todos los informes (18)</option>
+                    <option value="SST">Seguridad y Salud en el Trabajo (9)</option>
+                    <option value="AMB">Gestión y Manejo Ambiental (9)</option>
+                </select>
+                <input type="text" id="buscar" onkeyup="filtrar()" placeholder="Buscar empresa, título o estudiante...">
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 0.85rem; font-weight: 600;">
+            <span id="contador">Mostrando 18 informes técnicos</span>
+            <span style="color: var(--teal-oscuro); cursor: pointer; text-decoration: underline;" onclick="limpiar()">↻ Restablecer filtros</span>
+        </div>
+
+        <div class="grid" id="grid"></div>
+    </div>
+
+    <div id="vista-visor">
+        <div class="barra-superior">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button class="btn-volver" onclick="volverAlCatalogo()">⬅ Volver al Catálogo</button>
+                <button class="btn-indice" onclick="toggleIndice()">📑 Índice</button>
+                <strong id="titulo-libro-actual" style="font-size:13.5px;">Título del Informe</strong>
+            </div>
+            <span style="font-size:12px; opacity: 0.85;">🔒 Modo Solo Lectura</span>
+        </div>
+
+        <div class="cuerpo-visor">
+            <aside class="panel-indice" id="panel-indice">
+                <h3>📑 Índice del Informe</h3>
+                <ul class="lista-indice" id="lista-indice"></ul>
+            </aside>
+            <main class="contenedor-visor" id="zona-lectura">
+                <div class="escudo-bloqueo"></div>
+                <div class="marca-agua">THE EPICENTER • SOLO LECTURA</div>
+                <!-- El iframe se oculta en celular, pero se usa en PC -->
+                <iframe id="visor-pdf"></iframe>
+            </main>
+        </div>
+    </div>
+
+    <script src="datos.js"></script>
+</body>
+</html>
